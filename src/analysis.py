@@ -62,7 +62,7 @@ def analyze(rows):
         "count": len(rows), "temps": temps, "rain": rain, "wind": wind,
         "avg_temp": average(temps), "avg_rain": average(rain),
         "avg_wind": average(wind), "avg_month": avg_t, "rain_month": sum_r,
-        "avg_range": average(temp_range)
+        "avg_range": average(temp_range),
         "warm": max(avg_t, key=avg_t.get), "cold": min(avg_t, key=avg_t.get),
         "wet": max(sum_r, key=sum_r.get),
         "winter": average(winter), "summer": average(summer),

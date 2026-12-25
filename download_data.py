@@ -60,12 +60,24 @@ for year in years:
         print('Не удалось скачать', year, error)
 
 if len(rows) < 100:
-    print('Получено меньше 100 строк. Проверьте соединение с интернетом или попробуйте позже.')
+    print('Получено меньше 100 строк.')
+    print('Всего получено:', len(rows))
+
 else:
     rows.sort(key=lambda x: x['date'])
-    with open('data/source.csv', 'w', newline='', encoding='utf-8-sig') as file:
-        names = ["date", "tavg", "tmin", "tmax", "prcp", "wspd", "month", "season"]
+
+    project_folder = Path(__file__).resolve().parent
+    file_path = project_folder / 'data' / 'source.csv'
+
+    with open(file_path, 'w', newline='', encoding='utf-8-sig') as file:
+        names = [
+            'date', 'tavg', 'tmin', 'tmax',
+            'prcp', 'wspd', 'month', 'season'
+        ]
+
         writer = csv.DictWriter(file, fieldnames=names)
         writer.writeheader()
         writer.writerows(rows)
-    print("Готово! Строк:", len(rows))
+
+    print('Готово! Строк:', len(rows))
+    print('Файл сохранён:', file_path)

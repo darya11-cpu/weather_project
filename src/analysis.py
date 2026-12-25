@@ -70,6 +70,9 @@ def analyze(rows):
     }
 
 def save_results(result):
+    from pathlib import Path
+    Path('results').mkdir(exist_ok=True)
+    
     months = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь']
     with open('results/answers.txt', 'w', encoding='utf-8') as file:
         file.write("АНАЛИЗ ПОГОДЫ В МУРМАНСКЕ\n")

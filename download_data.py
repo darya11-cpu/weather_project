@@ -26,9 +26,7 @@ def season(month):
 
 # Скачиваем данные за каждый год
 for year in years:
-
     url = f'https://data.meteostat.net/daily/{year}/{station}.csv.gz'
-
     try:
         print('Происходит скачивание', year)
 
@@ -38,11 +36,8 @@ for year in years:
         )
 
         response = urllib.request.urlopen(request, timeout=30)
-
         text = gzip.decompress(response.read()).decode('utf-8-sig')
-
         reader = csv.DictReader(io.StringIO(text))
-
         for item in reader:
 
             # Собираем дату из трех столбцов
@@ -51,9 +46,7 @@ for year in years:
             day_value = item['day']
 
             date = f'{year_value}-{int(month_value):02d}-{int(day_value):02d}'
-
             month = int(month_value)
-
             rows.append({
                 'date': date,
                 'tavg': item.get('temp', ''),
@@ -71,26 +64,21 @@ for year in years:
 
 # Сохраняем данные
 if len(rows) < 100:
-
     print('Получено меньше 100 строк.')
     print('Всего получено:', len(rows))
 
 else:
-
     rows.sort(key=lambda x: x['date'])
-
     project_folder = Path(__file__).resolve().parent
     file_path = project_folder / 'data' / 'source.csv'
 
     with open(file_path, 'w', newline='', encoding='utf-8-sig') as file:
-
         names = [
             'date', 'tavg', 'tmin', 'tmax',
             'prcp', 'wspd', 'month', 'season'
         ]
 
         writer = csv.DictWriter(file, fieldnames=names)
-
         writer.writeheader()
         writer.writerows(rows)
 

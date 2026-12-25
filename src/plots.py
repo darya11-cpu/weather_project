@@ -4,6 +4,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 def make_plots(rows, result):
+    from pathlib import Path
+    Path('charts').mkdir(exist_ok=True)
+
     months = ["Янв", "Фев", "Мар", "Апр", "Май", "Июн",
               "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"]
     dates, temps, wind_x, wind_y = [], [], [], []

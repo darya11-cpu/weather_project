@@ -9,7 +9,7 @@ def main():
     rows = load_data()
     result = analyze(rows)
     save_results(result)
-    make_plots(rows, results)
+    make_plots(rows, result)
 
     print('Анализ завершён!')
     print('Количество записей:', len(rows))

@@ -24,7 +24,7 @@ def make_plots(rows, result):
     plt.title("Температура в Мурманске по дням")
     plt.xlabel("Дата")
     plt.ylabel("Температура, °C")
-    plt.xticks(rotation=45)
+    plt.xticks(dates[::365])
     plt.tight_layout()
     plt.savefig("charts/temperature.png")
     plt.close()

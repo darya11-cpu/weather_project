@@ -60,3 +60,30 @@ def analyze(rows):
         "winter": average(winter), "summer": average(summer),
         "array": temp_array, "two": two
     }
+
+def save_results(result):
+    months = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь']
+    with open('results/answers.txt', 'w', encoding='utf-8') as file:
+        file.write("АНАЛИЗ ПОГОДЫ В МУРМАНСКЕ\n")
+        file.write(f"Количество строк: {result['count']}\n")
+        file.write(f"Средняя температура: {result['avg_temp']:.2f} °C\n")
+        file.write(f"Средние осадки за день: {result['avg_rain']:.2f} мм\n")
+        file.write(f"Средняя скорость ветра: {result['avg_wind']:.2f} км/ч\n")
+        file.write(f"Самый тёплый месяц: {months[result['warm']-1]}\n")
+        file.write(f"Самый холодный месяц: {months[result['cold']-1]}\n")
+        file.write(f"Больше всего осадков: {months[result['wet']-1]}\n")
+        file.write(f"Средняя температура зимой: {result['winter']:.2f} °C\n")
+        file.write(f"Средняя температура летом: {result['summer']:.2f} °C\n")
+        file.write("\nСредняя температура по месяцам:\n")
+        for m in range(1, 13):
+            file.write(f"{months[m-1]}: {result['avg_month'][m]:.2f} °C\n")
+
+    a = result['array']
+    two = result['two']
+    with open('results/numpy_report.txt', 'w', encoding='utf-8') as file:
+        file.write(f"Размер массива температур: {a.shape}\n")
+        file.write(f"Среднее: {np.mean(a):.2f}\n")
+        file.write(f"Максимум: {np.max(a):.2f}\n")
+        file.write(f"Дней выше средней температуры: {int(np.sum(a > np.mean(a)))}\n")
+        file.write(f"Размер массива температура-ветер: {two.shape}\n")
+        file.write(f"Первые три строки:\n{two[:3]}\n")

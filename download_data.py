@@ -10,11 +10,11 @@ rows = []
 def season(month):
     if month in [12, 1, 2]:
         return 'Зима'
-    if month in [3, 4, 5]:
+    elif month in [3, 4, 5]:
         return 'Весна'
-    if month in [6, 7, 8]:
+    elif month in [6, 7, 8]:
         return 'Лето'
-    if month in [9, 10, 11]:
+    else: 
         return 'Осень'
 
 for year in years:
@@ -25,15 +25,37 @@ for year in years:
         response = urllib.request.urlopen(request, timeout=30)
         text = gzip.decompress(response.read()).decode('utf-8-sig')
         reader = csv.DictReader(io.StringIO(text))
+        reader.fieldnames = [
+            name.strip() for name in reader .fieldnames
+        ]
+        print('Столбцы:', reader.fieldnames)
+        if 'date' in reader.fieldnames:
+            date_column = 'date'
+        elif 'time' in reader.fieldnames:
+            date_column = 'time'
+        else:
+            raise ValueError('Не найден столбец с датой')
+
         for item in reader:
-            date = item['date']
+
+            date = item[date_column]
+
+            if not date:
+                continue
+
             month = int(date[5:7])
+
             rows.append({
-                "date": date, "tavg": item.get("tavg", ""),
-                "tmin": item.get("tmin", ""), "tmax": item.get("tmax", ""),
-                "prcp": item.get("prcp", ""), "wspd": item.get("wspd", ""),
-                "month": month, "season": season(month)    
+                'date': date,
+                'tavg': item.get('tavg', ''),
+                'tmin': item.get('tmin', ''),
+                'tmax': item.get('tmax', ''),
+                'prcp': item.get('prcp', ''),
+                'wspd': item.get('wspd', ''),
+                'month': month,
+                'season': season(month)
             })
+
     except Exception as error:
         print('Не удалось скачать', year, error)
 
